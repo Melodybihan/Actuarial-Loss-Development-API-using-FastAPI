@@ -1,0 +1,39 @@
+{
+  "_comment": "Sample commercial auto loss development triangle. Values in $000s. Null = not yet observed.",
+  "chain_ladder_example": {
+    "description": "Commercial Auto Bodily Injury — 4 accident years, quarterly development",
+    "request": {
+      "triangle": {
+        "accident_years": [2020, 2021, 2022, 2023],
+        "development_periods": [12, 24, 36, 48],
+        "values": [
+          [1000, 1500, 1750, 1850],
+          [1100, 1650, 1900, null],
+          [1200, 1750, null, null],
+          [1300, null, null, null]
+        ]
+      },
+      "tail_factor": 1.02
+    },
+    "expected_output_notes": "AY 2020 IBNR ≈ 37 (tail only). AY 2023 IBNR highest due to least development."
+  },
+  "bornhuetter_ferguson_example": {
+    "description": "Cyber Liability — sparse data, BF preferred over Chain Ladder",
+    "request": {
+      "triangle": {
+        "accident_years": [2021, 2022, 2023, 2024],
+        "development_periods": [12, 24, 36, 48],
+        "values": [
+          [500, 820, 950, 990],
+          [550, 870, 1020, null],
+          [600, 900, null, null],
+          [650, null, null, null]
+        ]
+      },
+      "expected_loss_ratios": [0.68, 0.68, 0.70, 0.72],
+      "premiums": [1400, 1500, 1600, 1700],
+      "tail_factor": 1.03
+    },
+    "expected_output_notes": "BF anchors immature AY 2024 to a priori ELR. Less volatile than chain ladder on sparse cyber data."
+  }
+}
